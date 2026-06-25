@@ -1,0 +1,8 @@
+{
+  "model": "all-MiniLM-L6-v2",
+  "embedding_dim": 384,
+  "generated_at": "placeholder",
+  "note": "This is a placeholder. Run scripts/generate_seeds.py to generate actual embeddings. The keyword classifier works without this file.",
+  "educational": [],
+  "dopamine_slop": []
+}

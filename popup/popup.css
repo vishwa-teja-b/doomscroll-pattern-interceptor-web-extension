@@ -1,0 +1,279 @@
+/**
+ * popup.css — Dark glassmorphic popup design with gold accents
+ * 
+ * Design principles:
+ * - Dark background to match YouTube's dark mode
+ * - Glassmorphism for premium feel
+ * - Gold/amber accents consistent with overlay design
+ * - Compact layout (popup has limited space)
+ */
+
+/* ─── Reset & Base ───────────────────────────────────────────────────────────── */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #0a0a0f;
+  color: #f5f5f5;
+  overflow: hidden;
+}
+
+/* ─── Popup Container ────────────────────────────────────────────────────────── */
+
+.popup {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────────── */
+
+.popup__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.popup__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.popup__logo-icon {
+  font-size: 22px;
+}
+
+.popup__logo-text {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #f5f5f5, #d4d4d8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Toggle switch */
+.popup__toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.popup__toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.popup__toggle.active {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.popup__toggle-indicator {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #6b7280;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
+}
+
+.popup__toggle.active .popup__toggle-indicator {
+  left: 22px;
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+/* ─── Status Bar ─────────────────────────────────────────────────────────────── */
+
+.popup__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.popup__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.5);
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+.popup__status-dot.paused {
+  background: #6b7280;
+  box-shadow: none;
+  animation: none;
+}
+
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.popup__status-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(245, 245, 245, 0.7);
+}
+
+/* ─── Stats Grid ─────────────────────────────────────────────────────────────── */
+
+.popup__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.popup__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.2s ease;
+}
+
+.popup__stat:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.popup__stat--accent {
+  border-color: rgba(245, 158, 11, 0.2);
+  background: rgba(245, 158, 11, 0.05);
+}
+
+.popup__stat--accent:hover {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.popup__stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  color: #f5f5f5;
+  line-height: 1;
+}
+
+.popup__stat--accent .popup__stat-value {
+  color: #fbbf24;
+}
+
+.popup__stat-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(245, 245, 245, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ─── Pause Button ───────────────────────────────────────────────────────────── */
+
+.popup__pause-btn {
+  width: 100%;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: rgba(245, 245, 245, 0.7);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.popup__pause-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #f5f5f5;
+}
+
+.popup__pause-btn:active {
+  transform: scale(0.98);
+}
+
+/* ─── Pause Timer ────────────────────────────────────────────────────────────── */
+
+.popup__pause-timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 10px;
+}
+
+.popup__pause-timer-icon {
+  font-size: 16px;
+}
+
+.popup__pause-timer-text {
+  flex: 1;
+  font-size: 12px;
+  color: rgba(245, 245, 245, 0.7);
+}
+
+.popup__resume-btn {
+  padding: 5px 12px;
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 6px;
+  color: #fbbf24;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.popup__resume-btn:hover {
+  background: rgba(245, 158, 11, 0.3);
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────────── */
+
+.popup__footer {
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.popup__footer-text {
+  font-size: 10px;
+  color: rgba(245, 245, 245, 0.25);
+  line-height: 1.5;
+}

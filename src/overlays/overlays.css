@@ -1,0 +1,477 @@
+/**
+ * overlays.css — Shared overlay styles using CSS custom properties
+ * 
+ * DRY: All tiers inherit base styles. Tier-specific styles only add differences.
+ * Dark glassmorphic design with amber/gold accent palette.
+ * 
+ * CSS Custom Properties enable theme consistency across all overlay tiers
+ * without repeating values.
+ */
+
+/* ─── Design Tokens ──────────────────────────────────────────────────────────── */
+
+:root {
+  /* Accent palette — warm amber/gold */
+  --dsi-accent-primary: #f59e0b;
+  --dsi-accent-secondary: #d97706;
+  --dsi-accent-glow: rgba(245, 158, 11, 0.3);
+  --dsi-accent-soft: rgba(245, 158, 11, 0.1);
+  --dsi-accent-text: #fbbf24;
+
+  /* Neutrals */
+  --dsi-bg-dark: rgba(10, 10, 15, 0.92);
+  --dsi-bg-glass: rgba(20, 20, 30, 0.85);
+  --dsi-bg-card: rgba(30, 30, 45, 0.9);
+  --dsi-text-primary: #f5f5f5;
+  --dsi-text-secondary: rgba(245, 245, 245, 0.7);
+  --dsi-text-muted: rgba(245, 245, 245, 0.45);
+  --dsi-border: rgba(245, 158, 11, 0.2);
+
+  /* Effects */
+  --dsi-blur-glass: blur(16px);
+  --dsi-blur-hard: blur(20px);
+  --dsi-shadow-glow: 0 0 40px rgba(245, 158, 11, 0.15);
+  --dsi-shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  /* Timing */
+  --dsi-transition-fast: 0.2s ease;
+  --dsi-transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --dsi-transition-overlay: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Typography */
+  --dsi-font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --dsi-font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  /* Z-index layers */
+  --dsi-z-dim: 99990;
+  --dsi-z-overlay: 99995;
+  --dsi-z-badge: 99996;
+  --dsi-z-hard: 99999;
+}
+
+/* ─── Base Overlay Container ─────────────────────────────────────────────────── */
+
+.dsi-overlay-base {
+  position: fixed;
+  font-family: var(--dsi-font-family);
+  color: var(--dsi-text-primary);
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  pointer-events: auto;
+}
+
+/* ─── SOFT NUDGE TIER ────────────────────────────────────────────────────────── */
+
+/* Feed dim overlay — covers the entire page */
+.dsi-feed-dim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: var(--dsi-z-dim);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dsi-transition-overlay);
+}
+
+.dsi-feed-dim.dsi-active {
+  opacity: 1;
+}
+
+/* Soft nudge badge — floating card at bottom-right */
+.dsi-soft-nudge {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: var(--dsi-z-badge);
+  max-width: 340px;
+  padding: 16px 22px;
+  background: var(--dsi-bg-glass);
+  backdrop-filter: var(--dsi-blur-glass);
+  -webkit-backdrop-filter: var(--dsi-blur-glass);
+  border: 1px solid var(--dsi-border);
+  border-radius: 16px;
+  box-shadow: var(--dsi-shadow-glow), var(--dsi-shadow-card);
+  /* Slide-in animation */
+  transform: translateY(120%) scale(0.95);
+  opacity: 0;
+  transition: transform var(--dsi-transition-overlay),
+              opacity var(--dsi-transition-overlay);
+}
+
+.dsi-soft-nudge.dsi-active {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Amber glow border effect */
+.dsi-soft-nudge::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  border-radius: 17px;
+  background: linear-gradient(
+    135deg,
+    var(--dsi-accent-glow),
+    transparent 50%,
+    var(--dsi-accent-glow)
+  );
+  z-index: -1;
+  opacity: 0.6;
+  animation: dsi-glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes dsi-glow-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.dsi-soft-nudge__icon {
+  font-size: 20px;
+  margin-right: 10px;
+}
+
+.dsi-soft-nudge__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dsi-accent-text);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dsi-soft-nudge__message {
+  font-size: 13px;
+  color: var(--dsi-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.dsi-soft-nudge__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* ─── HARD INTERRUPT TIER ────────────────────────────────────────────────────── */
+
+/* Full-screen blur overlay */
+.dsi-hard-interrupt-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--dsi-bg-dark);
+  backdrop-filter: var(--dsi-blur-hard);
+  -webkit-backdrop-filter: var(--dsi-blur-hard);
+  z-index: var(--dsi-z-hard);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--dsi-transition-overlay);
+}
+
+.dsi-hard-interrupt-backdrop.dsi-active {
+  opacity: 1;
+}
+
+/* Central card */
+.dsi-hard-interrupt {
+  max-width: 480px;
+  width: 90vw;
+  padding: 36px 32px;
+  background: var(--dsi-bg-card);
+  backdrop-filter: var(--dsi-blur-glass);
+  -webkit-backdrop-filter: var(--dsi-blur-glass);
+  border: 1px solid var(--dsi-border);
+  border-radius: 24px;
+  box-shadow: var(--dsi-shadow-glow), var(--dsi-shadow-card);
+  text-align: center;
+  transform: scale(0.9) translateY(20px);
+  opacity: 0;
+  transition: transform var(--dsi-transition-overlay),
+              opacity var(--dsi-transition-overlay);
+}
+
+.dsi-hard-interrupt-backdrop.dsi-active .dsi-hard-interrupt {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.dsi-hard-interrupt__emoji {
+  font-size: 48px;
+  margin-bottom: 16px;
+  animation: dsi-float 3s ease-in-out infinite;
+}
+
+@keyframes dsi-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.dsi-hard-interrupt__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dsi-text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.dsi-hard-interrupt__subtitle {
+  font-size: 14px;
+  color: var(--dsi-text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* Session stats */
+.dsi-hard-interrupt__stats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dsi-stat {
+  text-align: center;
+}
+
+.dsi-stat__value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--dsi-accent-text);
+  font-family: var(--dsi-font-mono);
+  display: block;
+}
+
+.dsi-stat__label {
+  font-size: 11px;
+  color: var(--dsi-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Reflection prompt */
+.dsi-hard-interrupt__prompt {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--dsi-text-primary);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.dsi-hard-interrupt__input-wrapper {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.dsi-hard-interrupt__input {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--dsi-border);
+  border-radius: 12px;
+  color: var(--dsi-text-primary);
+  font-size: 14px;
+  font-family: var(--dsi-font-family);
+  line-height: 1.5;
+  resize: none;
+  min-height: 80px;
+  outline: none;
+  transition: border-color var(--dsi-transition-fast),
+              box-shadow var(--dsi-transition-fast);
+  box-sizing: border-box;
+}
+
+.dsi-hard-interrupt__input:focus {
+  border-color: var(--dsi-accent-primary);
+  box-shadow: 0 0 0 3px var(--dsi-accent-soft);
+}
+
+.dsi-hard-interrupt__input::placeholder {
+  color: var(--dsi-text-muted);
+}
+
+.dsi-hard-interrupt__char-count {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-size: 11px;
+  font-family: var(--dsi-font-mono);
+  color: var(--dsi-text-muted);
+  transition: color var(--dsi-transition-fast);
+}
+
+.dsi-hard-interrupt__char-count.dsi-sufficient {
+  color: #22c55e;
+}
+
+/* Progress bar under input */
+.dsi-hard-interrupt__progress {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.dsi-hard-interrupt__progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--dsi-accent-primary), #22c55e);
+  border-radius: 2px;
+  transition: width var(--dsi-transition-fast);
+  width: 0%;
+}
+
+.dsi-hard-interrupt__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ─── Shared Button Styles ───────────────────────────────────────────────────── */
+
+.dsi-btn {
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-family: var(--dsi-font-family);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all var(--dsi-transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dsi-btn:active {
+  transform: scale(0.97);
+}
+
+/* Primary action button */
+.dsi-btn--primary {
+  background: linear-gradient(135deg, var(--dsi-accent-primary), var(--dsi-accent-secondary));
+  color: #000;
+  font-weight: 600;
+  box-shadow: 0 2px 12px rgba(245, 158, 11, 0.3);
+}
+
+.dsi-btn--primary:hover {
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.5);
+  transform: translateY(-1px);
+}
+
+.dsi-btn--primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Ghost/secondary button */
+.dsi-btn--ghost {
+  background: transparent;
+  color: var(--dsi-text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dsi-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--dsi-text-primary);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Correction button — green accent to signal "fix this" */
+.dsi-btn--correct {
+  background: rgba(34, 197, 94, 0.1);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.dsi-btn--correct:hover {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────────────── */
+
+@keyframes dsi-slide-in-right {
+  from {
+    transform: translateX(100%) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes dsi-slide-out-right {
+  from {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes dsi-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dsi-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Gentle shake for the badge when counter increases */
+@keyframes dsi-attention-shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+  20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+.dsi-shake {
+  animation: dsi-attention-shake 0.5s ease-in-out;
+}
+
+/* ─── Auto-dismiss timer bar ─────────────────────────────────────────────────── */
+
+.dsi-timer-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--dsi-accent-primary), var(--dsi-accent-secondary));
+  border-radius: 0 0 16px 16px;
+  transition: width linear;
+}
+
+/* ─── Utility: hide all overlays when extension is paused ────────────────────── */
+
+.dsi-paused .dsi-overlay-base,
+.dsi-paused .dsi-feed-dim,
+.dsi-paused .dsi-soft-nudge,
+.dsi-paused .dsi-hard-interrupt-backdrop {
+  display: none !important;
+}

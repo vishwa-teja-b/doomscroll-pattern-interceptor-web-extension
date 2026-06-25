@@ -1,0 +1,26 @@
+{
+  "name": "doomscroll-pattern-interrupter",
+  "version": "1.0.0",
+  "description": "Chrome extension for smart doomscroll interruption with content-level classification",
+  "private": true,
+  "scripts": {
+    "build": "npx esbuild content.ts --bundle --outfile=dist/content.js && npx esbuild background.ts --bundle --outfile=dist/background.js",
+    "watch": "tsc --watch",
+    "type-check": "tsc --noEmit",
+    "clean": "rimraf dist"
+  },
+  "keywords": [
+    "chrome-extension",
+    "doomscroll",
+    "digital-wellness",
+    "content-classification"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/chrome": "^0.0.245",
+    "esbuild": "^0.28.1",
+    "rimraf": "^5.0.7",
+    "typescript": "^5.3.3"
+  }
+}
